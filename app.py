@@ -310,7 +310,7 @@ def ask_groq(system_prompt: str, user_prompt: str, temperature: float = 0.5) -> 
             "Groq API key nahi mili. Local use ke liye .env mein GROQ_API_KEY add karein, "
             "ya Streamlit Cloud Secrets mein add karein."
         )
-    model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+   MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     client = Groq(api_key=api_key)
     response = client.chat.completions.create(
         model=model,
